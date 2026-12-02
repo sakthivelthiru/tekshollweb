@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Tekhsol — Clean, fast textile machinery automation and control solutions for Spinning, TFO, Warping, and Weaving." />
+  <title>Tekhsol | Industrial Automation &amp; Control Engineering</title>
+  <style>
+    /* ==========================================================================
+       1. CORPORATE DESIGN SYSTEM (CLEAN HUMAN-ENGINEERED B2B PALETTE)
+       ========================================================================== */
+    :root {
+      --bg-white: #ffffff;
+      --bg-surface: #f7f9fb;
+      --bg-subtle: #eef2f6;
+      --navy-900: #0f2942;
+      --navy-800: #183a5a;
+      --crimson-600: #d32f2f;
+      --crimson-700: #b71c1c;
+      --crimson-tint: #fdf2f2;
+      --brochure-green: #15803d;
+      --brochure-tint: #f0fdf4;
+      --steel-600: #1976d2;
+      --text-primary: #0f2942;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+
+      /* Fluid Typography Scale (Mobile, Tablet, Laptop) */
+      --fs-xs: clamp(0.75rem, 0.72rem + 0.14vw, 0.8125rem);
+      --fs-sm: clamp(0.875rem, 0.84rem + 0.16vw, 0.9375rem);
+      --fs-base: clamp(0.95rem, 0.92rem + 0.18vw, 1rem);
+      --fs-md: clamp(1.05rem, 1rem + 0.25vw, 1.15rem);
+      --fs-lg: clamp(1.2rem, 1.12rem + 0.4vw, 1.4rem);
+      --fs-xl: clamp(1.45rem, 1.3rem + 0.75vw, 1.85rem);
+      --fs-2xl: clamp(1.75rem, 1.48rem + 1.35vw, 2.4rem);
+
+      /* Structural Sizing */
+      --container-max: 1160px;
+      --radius-sharp: 4px;
+      --radius-card: 6px;
+      --shadow-subtle: 0 1px 3px rgba(15, 41, 66, 0.05);
+      --shadow-card: 0 6px 18px rgba(15, 41, 66, 0.06);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE DOCUMENT RULES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-white);
+      color: var(--text-body);
+      font-size: var(--fs-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 4vw, 2rem);
+    }
+
+    /* ==========================================================================
+       3. PURE-CSS ZERO-JS MULTI-PAGE ROUTING (#page-home & #page-products)
+       ========================================================================== */
+    .route-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    #page-home:checked ~ .site-wrapper #view-home {
+      display: block;
+    }
+
+    #page-products:checked ~ .site-wrapper #view-products {
+      display: block;
+    }
+
+    #page-home:checked ~ .site-wrapper .nav-tab[for="page-home"],
+    #page-products:checked ~ .site-wrapper .nav-tab[for="page-products"] {
+      color: var(--navy-900);
+      border-bottom-color: var(--crimson-600);
+    }
+
+    /* ==========================================================================
+       4. TOP UTILITY BAR & STICKY MAIN HEADER
+       ========================================================================== */
+    .utility-bar {
+      background-color: var(--navy-900);
+      color: #e2e8f0;
+      font-size: var(--fs-xs);
+    }
+
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-block: 0.35rem;
+    }
+
+    .utility-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .utility-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: #e2e8f0;
+    }
+
+    .utility-item a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      padding-block: 0.25rem;
+    }
+
+    .nav-checkbox {
+      display: none;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-tab,
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0 0.95rem;
+      height: 72px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--text-body);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .nav-tab:hover,
+    .nav-anchor:hover {
+      color: var(--navy-900);
+    }
+
+    .count-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--bg-subtle);
+      color: var(--navy-900);
+      border: 1px solid var(--border-medium);
+      padding: 0.1rem 0.45rem;
+      border-radius: 3px;
+    }
+
+    .header-quote-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--crimson-600);
+      color: #ffffff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      padding: 0.58rem 1.1rem;
+      min-height: 40px;
+      border-radius: var(--radius-sharp);
+      margin-left: 0.5rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .header-quote-btn:hover {
+      background-color: var(--crimson-700);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sharp);
+      background-color: var(--bg-white);
+      cursor: pointer;
+      color: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       5. SHARED BUTTONS & CLEAN SECTION LAYOUTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      min-height: 44px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      border-radius: var(--radius-sharp);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-align: center;
+    }
+
+    .btn-crimson {
+      background-color: var(--crimson-600);
+      color: #ffffff;
+    }
+
+    .btn-crimson:hover {
+      background-color: var(--crimson-700);
+    }
+
+    .btn-navy {
+      background-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-800);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-white);
+      color: var(--navy-900);
+      border-color: var(--border-medium);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy-900);
+      background-color: var(--bg-surface);
+    }
+
+    .btn:active,
+    .filter-tab:active,
+    .btn-brochure:active,
+    .btn-specs:active {
+      transform: translateY(1px);
+    }
+
+    .section-block {
+      padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+    }
+
+    .section-surface {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-heading-wrap {
+      max-width: 640px;
+      margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson-600);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      font-size: var(--fs-sm);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. CLEAN, UNCLUTTERED HOME HERO
+       ========================================================================== */
+    .clean-hero {
+      padding-block: clamp(2.75rem, 6vw, 4.5rem);
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-center-box {
+      max-width: 740px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--navy-900);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-sharp);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-subtitle {
+      font-size: var(--fs-base);
+      color: var(--text-body);
+      max-width: 58ch;
+      margin-inline: auto;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       7. 4-PRODUCT GRID (SPINNING, TFO, WARPING, WEAVING)
+       ========================================================================== */
+    .products-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .product-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      border-color: var(--navy-900);
+      box-shadow: var(--shadow-card);
+    }
+
+    .product-card-top {
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .product-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .product-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--crimson-600);
+      background-color: var(--crimson-tint);
+      border: 1px solid #f8d0d0;
+      padding: 0.12rem 0.45rem;
+      border-radius: 2px;
+    }
+
+    .product-visual {
+      height: 152px;
+      padding: 0.9rem;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .product-card-body {
+      padding: 1.1rem 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      text-align: center;
+    }
+
+    .product-card-title {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      color: var(--crimson-600);
+      margin-bottom: 0.35rem;
+      cursor: pointer;
+    }
+
+    .product-card-title:hover {
+      text-decoration: underline;
+    }
+
+    .product-card-desc {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .card-buttons {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-brochure {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.75rem;
+      min-height: 36px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--brochure-green);
+      background-color: var(--brochure-tint);
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-sharp);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-brochure:hover {
+      background-color: var(--brochure-green);
+      color: #ffffff;
+    }
+
+    .btn-specs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 0.7rem;
+      min-height: 36px;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--navy-900);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sharp);
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-specs:hover {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       8. CONCISE 3-POINT WHY TEKHSOL STRIP (LIGHT HOME PAGE)
+       ========================================================================== */
+    .pillars-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .pillar-box {
+      padding: 1.35rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+    }
+
+    .pillar-box h3 {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .pillar-box p {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       9. PRODUCTS PAGE HEADER & FILTER BAR (4 PRODUCTS)
+       ========================================================================== */
+    .catalog-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding-block: clamp(2rem, 4vw, 3rem);
+    }
+
+    .breadcrumb-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .breadcrumb-nav label {
+      color: var(--steel-600);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .breadcrumb-nav label:hover {
+      text-decoration: underline;
+    }
+
+    .catalog-header h1 {
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .catalog-header p {
+      font-size: var(--fs-sm);
+      color: var(--text-body);
+      max-width: 62ch;
+    }
+
+    .filter-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-tab {
+      padding: 0.48rem 0.85rem;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--text-body);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sharp);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--navy-900);
+      color: var(--navy-900);
+    }
+
+    #cat-all:checked ~ .catalog-wrapper .filter-tab[for="cat-all"],
+    #cat-1:checked ~ .catalog-wrapper .filter-tab[for="cat-1"],
+    #cat-2:checked ~ .catalog-wrapper .filter-tab[for="cat-2"],
+    #cat-3:checked ~ .catalog-wrapper .filter-tab[for="cat-3"],
+    #cat-4:checked ~ .catalog-wrapper .filter-tab[for="cat-4"] {
+      background-color: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    #cat-1:checked ~ .catalog-wrapper .product-card:not([data-cat="1"]),
+    #cat-2:checked ~ .catalog-wrapper .product-card:not([data-cat="2"]),
+    #cat-3:checked ~ .catalog-wrapper .product-card:not([data-cat="3"]),
+    #cat-4:checked ~ .catalog-wrapper .product-card:not([data-cat="4"]) {
+      display: none;
+    }
+
+    #cat-1:checked ~ .catalog-wrapper .products-grid-4,
+    #cat-2:checked ~ .catalog-wrapper .products-grid-4,
+    #cat-3:checked ~ .catalog-wrapper .products-grid-4,
+    #cat-4:checked ~ .catalog-wrapper .products-grid-4 {
+      grid-template-columns: minmax(0, 420px);
+    }
+
+    /* ==========================================================================
+       10. PURE-CSS SPEC MODALS (:target) & INQUIRY SECTION
+       ========================================================================== */
+    .spec-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background-color: rgba(15, 41, 66, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .spec-modal:target {
+      display: flex;
+    }
+
+    .spec-modal-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      border-top: 4px solid var(--crimson-600);
+      border-radius: var(--radius-card);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(15, 41, 66, 0.25);
+    }
+
+    .spec-modal-head {
+      padding: 1rem 1.25rem;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .spec-modal-head h3 {
+      font-size: var(--fs-md);
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .modal-close-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35rem 0.65rem;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--navy-900);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sharp);
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .spec-modal-body {
+      padding: 1.25rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-block: 0.9rem 1.15rem;
+      font-size: var(--fs-xs);
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .spec-table th {
+      background-color: var(--bg-surface);
+      color: var(--navy-900);
+      font-weight: 700;
+      width: 38%;
+    }
+
+    .inquiry-confirmed {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.85rem 1rem;
+      background-color: var(--brochure-tint);
+      border: 1px solid #86efac;
+      border-left: 4px solid var(--brochure-green);
+      border-radius: var(--radius-sharp);
+      color: #14532d;
+      font-size: var(--fs-xs);
+    }
+
+    #quote-submitted:target {
+      display: block;
+    }
+
+    .inquiry-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(1.5rem, 3.5vw, 2.75rem);
+      align-items: start;
+    }
+
+    .contact-details-box {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 1.4rem;
+    }
+
+    .contact-row {
+      padding-block: 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .contact-row:first-child {
+      padding-top: 0;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-row small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-row strong,
+    .contact-row a {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .inquiry-form {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-card);
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-grid-2 .form-field {
+      margin-bottom: 0;
+    }
+
+    .form-field label {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: var(--fs-sm);
+      color: var(--text-primary);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sharp);
+      padding: 0.58rem 0.75rem;
+      min-height: 40px;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       11. CLEAN 3-COLUMN FOOTER
+       ========================================================================== */
+    .corporate-footer {
+      background-color: var(--navy-900);
+      color: #cbd5e1;
+      padding-top: clamp(2.25rem, 4vw, 3.25rem);
+      padding-bottom: 1.5rem;
+      font-size: var(--fs-sm);
+    }
+
+    .footer-3col {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-col-title {
+      color: #ffffff;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-nav-list label,
+    .footer-nav-list a {
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: var(--fs-sm);
+    }
+
+    .footer-nav-list label:hover,
+    .footer-nav-list a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .footer-legal {
+      padding-top: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: var(--fs-xs);
+      color: #94a3b8;
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .products-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pillars-3,
+      .inquiry-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-3col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .mobile-menu-btn {
+        display: flex;
+      }
+
+      .nav-list {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-white);
+        border-bottom: 1px solid var(--border-medium);
+        box-shadow: 0 10px 24px rgba(15, 41, 66, 0.12);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1rem 1rem;
+        gap: 0.25rem;
+        display: none;
+      }
+
+      .nav-checkbox:checked ~ .nav-list {
+        display: flex;
+      }
+
+      .nav-tab,
+      .nav-anchor {
+        height: 44px;
+        padding: 0 0.75rem;
+        border-bottom: none;
+        border-left: 3px solid transparent;
+      }
+
+      #page-home:checked ~ .site-wrapper .nav-tab[for="page-home"],
+      #page-products:checked ~ .site-wrapper .nav-tab[for="page-products"] {
+        border-bottom-color: transparent;
+        border-left-color: var(--crimson-600);
+        background-color: var(--bg-surface);
+      }
+
+      .header-quote-btn {
+        margin-left: 0;
+        margin-top: 0.4rem;
+        min-height: 44px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .products-grid-4,
+      .form-grid-2,
+      .footer-3col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ZERO-JS PAGE STATE RADIO CONTROLLERS
+       ======================================================================== -->
+  <input type="radio" name="tekhsol-page" id="page-home" class="route-radio" checked />
+  <input type="radio" name="tekhsol-page" id="page-products" class="route-radio" />
+
+  <div class="site-wrapper">
+    <!-- ======================================================================
+         1. TOP UTILITY BAR & MAIN STICKY HEADER (WITHOUT CAPABILITIES)
+         ====================================================================== -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-group">
+          <span class="utility-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <a href="mailto:info@tekhsol.com">info@tekhsol.com</a>
+          </span>
+          <span class="utility-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <a href="tel:+914272448910">+91 (427) 244-8910</a>
+          </span>
+        </div>
+        <span>Pure HTML &amp; CSS Fast Portal</span>
+      </div>
+    </div>
+
+    <header class="main-header" id="top">
+      <div class="container header-inner">
+        <label for="page-home" class="brand-logo" aria-label="Tekhsol Home">
+          <svg width="192" height="44" viewBox="0 0 220 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TEKHSOL Logo">
+            <rect x="2" y="6" width="36" height="36" rx="4" fill="#0F2942"/>
+            <path d="M10 14H30V19H22.5V34H17.5V19H10V14Z" fill="#FFFFFF"/>
+            <polygon points="28,6 38,6 38,16" fill="#D32F2F"/>
+            <rect x="26" y="27" width="6" height="6" fill="#D32F2F"/>
+            <text x="48" y="29" fill="#0F2942" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="1.4">TEKH<tspan fill="#D32F2F">SOL</tspan></text>
+            <text x="49" y="40" fill="#5A6778" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="8.2" font-weight="700" letter-spacing="1.65">AUTOMATION &amp; CONTROLS</text>
+          </svg>
+        </label>
+
+        <input type="checkbox" id="nav-toggle" class="nav-checkbox" />
+        <label for="nav-toggle" class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </label>
+
+        <nav class="nav-list" aria-label="Main Navigation">
+          <label for="page-home" class="nav-tab">Home</label>
+          <label for="page-products" class="nav-tab">
+            Products <span class="count-tag">4 Types</span>
+          </label>
+          <a href="#inquiry-section" class="nav-anchor">Contact</a>
+          <a href="#inquiry-section" class="header-quote-btn">Get Quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         PAGE 1: HOME (CLEAN, LIGHT LANDING PAGE)
+         ====================================================================== -->
+    <main id="view-home" class="page-view">
+
+      <!-- Clean Centered Hero -->
+      <section class="clean-hero">
+        <div class="container hero-center-box">
+          <span class="hero-tag">Spinning &bull; TFO &bull; Warping &bull; Weaving</span>
+          <h1 class="hero-title">Clean &amp; Fast Textile Automation Solutions</h1>
+          <p class="hero-subtitle">
+            Reliable control panels and machine automation engineered for Spinning, TFO, Warping, and Weaving—built with zero bloat for instant loading on any screen.
+          </p>
+          <div class="hero-actions">
+            <label for="page-products" class="btn btn-crimson">View All 4 Products</label>
+            <a href="#inquiry-section" class="btn btn-outline">Request Quotation</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean 4-Product Showcase on Home -->
+      <section class="section-block section-surface">
+        <div class="container">
+          <div class="section-heading-wrap">
+            <span class="section-kicker">Core Product Lineup (4 Types)</span>
+            <h2 class="section-title">Textile Machinery Products</h2>
+            <p class="section-lead">
+              Download technical brochures or view specifications for our four core products.
+            </p>
+          </div>
+
+          <div class="products-grid-4">
+            <!-- 1. Spinning -->
+            <article class="product-card">
+              <div class="product-card-top">
+                <span class="product-code">TKS-SPN-100</span>
+                <span class="product-badge">01</span>
+              </div>
+              <label for="page-products" class="product-visual" title="Open Spinning">
+                <svg width="142" height="116" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spinning Illustration">
+                  <polygon points="18,92 64,92 64,108 16,108" fill="#B8BCC2" stroke="#5A5F66" stroke-width="1.2"/>
+                  <polygon points="116,92 162,92 164,108 116,108" fill="#B8BCC2" stroke="#5A5F66" stroke-width="1.2"/>
+                  <path d="M56 92V78C56 73 60 71 65 71H70V92H56Z" fill="#D5D8DC" stroke="#4A4E54" stroke-width="1.2"/>
+                  <path d="M124 92V78C124 73 120 71 115 71H110V92H124Z" fill="#D5D8DC" stroke="#4A4E54" stroke-width="1.2"/>
+                  <rect x="82" y="10" width="16" height="8" fill="#D0D3D8" stroke="#5A5F66" stroke-width="1.1"/>
+                  <polygon points="81,18 99,18 111,64 69,64" fill="#E4E6EA" stroke="#5A5F66" stroke-width="1.2"/>
+                  <rect x="69" y="64" width="42" height="66" fill="#ECEEF1" stroke="#5A5F66" stroke-width="1.2"/>
+                  <g stroke="#8E949E" stroke-width="0.9">
+                    <line x1="70" y1="72" x2="110" y2="72"/><line x1="70" y1="80" x2="110" y2="80"/>
+                    <line x1="70" y1="88" x2="110" y2="88"/><line x1="70" y1="96" x2="110" y2="96"/>
+                    <line x1="70" y1="104" x2="110" y2="104"/><line x1="70" y1="112" x2="110" y2="112"/>
+                    <line x1="70" y1="120" x2="110" y2="120"/>
+                  </g>
+                  <path d="M58 6C54 34 55 56 61 71C63 75 68 75 70 72" stroke="#2B2E33" stroke-width="1.3" fill="none"/>
+                </svg>
+              </label>
+              <div class="product-card-body">
+                <label for="page-products" class="product-card-title">Spinning</label>
+                <p class="product-card-desc">Ring frame spindle speed drives, ring-rail cop build &amp; doff control.</p>
+                <div class="card-buttons">
+                  <a class="btn-brochure" download="Tekhsol-Spinning-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20Spinning%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20SPINNING%20(TKS-SPN-100)%3C%2Fh1%3E%3Cp%3ESpindle%20Speed%3A%20Up%20to%2025%2C000%20RPM%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                  <a href="#spec-spinning" class="btn-specs">Specs</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. TFO -->
+            <article class="product-card">
+              <div class="product-card-top">
+                <span class="product-code">TKS-TFO-200</span>
+                <span class="product-badge">02</span>
+              </div>
+              <label for="page-products" class="product-visual" title="Open TFO">
+                <svg width="165" height="116" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TFO Machine Illustration">
+                  <polygon points="24,116 42,126 204,76 192,70" fill="#E2E8F0"/>
+                  <polygon points="42,32 198,58 198,66 42,46" fill="#4B5563"/>
+                  <polygon points="42,74 198,72 198,82 42,96" fill="#6B7280"/>
+                  <polygon points="42,96 198,82 198,88 42,114" fill="#374151"/>
+                  <g fill="#D1D5DB" stroke="#374151" stroke-width="0.9">
+                    <rect x="48" y="48" width="7" height="24" rx="1"/><rect x="60" y="50" width="7" height="23" rx="1"/>
+                    <rect x="72" y="51" width="6.5" height="22" rx="1"/><rect x="83" y="53" width="6.5" height="21" rx="1"/>
+                    <rect x="94" y="54" width="6" height="20" rx="1"/><rect x="105" y="55" width="6" height="19" rx="1"/>
+                    <rect x="115" y="57" width="5.5" height="18" rx="1"/><rect x="125" y="58" width="5.5" height="17" rx="1"/>
+                    <rect x="135" y="59" width="5" height="16" rx="1"/><rect x="144" y="60" width="5" height="15" rx="1"/>
+                    <rect x="153" y="61" width="4.5" height="14" rx="1"/><rect x="162" y="62" width="4.5" height="13" rx="1"/>
+                    <rect x="170" y="63" width="4" height="12" rx="1"/><rect x="178" y="64" width="4" height="11" rx="1"/>
+                  </g>
+                  <line x1="78" y1="38" x2="78" y2="104" stroke="#1F2937" stroke-width="2"/>
+                  <line x1="122" y1="45" x2="122" y2="96" stroke="#1F2937" stroke-width="1.8"/>
+                  <polygon points="18,28 36,22 36,122 18,112" fill="#F3F4F6" stroke="#374151" stroke-width="1.3"/>
+                  <polygon points="36,22 48,26 48,118 36,122" fill="#4B5563" stroke="#1F2937" stroke-width="1.2"/>
+                  <rect x="22" y="38" width="9" height="12" rx="1" fill="#1F2937"/>
+                  <circle cx="26.5" cy="56" r="1.8" fill="#D32F2F"/>
+                </svg>
+              </label>
+              <div class="product-card-body">
+                <label for="page-products" class="product-card-title">TFO</label>
+                <p class="product-card-desc">Two-For-One twister twist control, anti-patterning &amp; power-fail sync.</p>
+                <div class="card-buttons">
+                  <a class="btn-brochure" download="Tekhsol-TFO-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20TFO%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20TFO%20TWISTER%20(TKS-TFO-200)%3C%2Fh1%3E%3Cp%3ETwist%20Range%3A%2080-3500%20TPM%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                  <a href="#spec-tfo" class="btn-specs">Specs</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Warping -->
+            <article class="product-card">
+              <div class="product-card-top">
+                <span class="product-code">TKS-WRP-300</span>
+                <span class="product-badge">03</span>
+              </div>
+              <label for="page-products" class="product-visual" title="Open Warping">
+                <svg width="165" height="116" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Warping Machine Illustration">
+                  <rect x="16" y="34" width="66" height="72" fill="#D1D5DB" stroke="#374151" stroke-width="1.3"/>
+                  <g fill="#4B5563">
+                    <circle cx="25" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="47" cy="44" r="3"/><circle cx="58" cy="44" r="3"/><circle cx="69" cy="44" r="3"/>
+                    <circle cx="25" cy="56" r="3"/><circle cx="36" cy="56" r="3"/><circle cx="47" cy="56" r="3"/><circle cx="58" cy="56" r="3"/><circle cx="69" cy="56" r="3"/>
+                    <circle cx="25" cy="68" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="47" cy="68" r="3"/><circle cx="58" cy="68" r="3"/><circle cx="69" cy="68" r="3"/>
+                    <circle cx="25" cy="80" r="3"/><circle cx="36" cy="80" r="3"/><circle cx="47" cy="80" r="3"/><circle cx="58" cy="80" r="3"/><circle cx="69" cy="80" r="3"/>
+                    <circle cx="25" cy="92" r="3"/><circle cx="36" cy="92" r="3"/><circle cx="47" cy="92" r="3"/><circle cx="58" cy="92" r="3"/><circle cx="69" cy="92" r="3"/>
+                  </g>
+                  <rect x="96" y="54" width="8" height="52" fill="#6B7280" stroke="#1F2937" stroke-width="1.2"/>
+                  <line x1="82" y1="46" x2="96" y2="62" stroke="#6B7280" stroke-width="0.9"/>
+                  <line x1="82" y1="70" x2="96" y2="70" stroke="#6B7280" stroke-width="0.9"/>
+                  <line x1="82" y1="94" x2="96" y2="78" stroke="#6B7280" stroke-width="0.9"/>
+                  <line x1="104" y1="68" x2="128" y2="74" stroke="#374151" stroke-width="1.3"/>
+                  <path d="M128 74A18 18 0 0 1 164 74Z" fill="#6B7280" stroke="#1F2937" stroke-width="1.3"/>
+                  <rect x="118" y="74" width="84" height="32" fill="#9CA3AF" stroke="#1F2937" stroke-width="1.3"/>
+                  <rect x="168" y="60" width="30" height="46" fill="#4B5563" stroke="#1F2937" stroke-width="1.3"/>
+                  <polyline points="50,34 50,22 152,22 152,32" stroke="#374151" stroke-width="1.6" fill="none"/>
+                  <rect x="143" y="32" width="18" height="13" rx="1.5" fill="#1F2937"/>
+                  <rect x="146" y="34" width="12" height="8" fill="#E5E7EB"/>
+                </svg>
+              </label>
+              <div class="product-card-body">
+                <label for="page-products" class="product-card-title">Warping</label>
+                <p class="product-card-desc">Constant linear speed, creel break stop-motion &amp; beam control.</p>
+                <div class="card-buttons">
+                  <a class="btn-brochure" download="Tekhsol-Warping-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20Warping%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20WARPING%20(TKS-WRP-300)%3C%2Fh1%3E%3Cp%3ESpeed%3A%20Up%20to%201000%20m%2Fmin%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                  <a href="#spec-warping" class="btn-specs">Specs</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Weaving -->
+            <article class="product-card">
+              <div class="product-card-top">
+                <span class="product-code">TKS-WVG-400</span>
+                <span class="product-badge">04</span>
+              </div>
+              <label for="page-products" class="product-visual" title="Open Weaving">
+                <svg width="132" height="116" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Weaving Illustration">
+                  <g fill="#22252A">
+                    <rect x="24" y="14" width="6" height="112" rx="1"/><rect x="38" y="14" width="6" height="112" rx="1"/>
+                    <rect x="52" y="14" width="6" height="112" rx="1"/><rect x="66" y="14" width="6" height="112" rx="1"/>
+                    <rect x="80" y="14" width="6" height="112" rx="1"/><rect x="94" y="14" width="6" height="112" rx="1"/>
+                    <rect x="108" y="14" width="6" height="112" rx="1"/><rect x="122" y="14" width="6" height="112" rx="1"/>
+                  </g>
+                  <path d="M18 24H132C138 24 138 36 132 36H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M18 48H132C138 48 138 60 132 60H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M18 72H132C138 72 138 84 132 84H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M18 96H132C138 96 138 108 132 108H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                  <line x1="18" y1="118" x2="134" y2="118" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                  <g fill="#22252A">
+                    <rect x="24" y="20" width="6" height="9"/><rect x="52" y="20" width="6" height="9"/><rect x="80" y="20" width="6" height="9"/><rect x="108" y="20" width="6" height="9"/>
+                    <rect x="38" y="32" width="6" height="9"/><rect x="66" y="32" width="6" height="9"/><rect x="94" y="32" width="6" height="9"/><rect x="122" y="32" width="6" height="9"/>
+                    <rect x="24" y="44" width="6" height="9"/><rect x="52" y="44" width="6" height="9"/><rect x="80" y="44" width="6" height="9"/><rect x="108" y="44" width="6" height="9"/>
+                    <rect x="38" y="56" width="6" height="9"/><rect x="66" y="56" width="6" height="9"/><rect x="94" y="56" width="6" height="9"/><rect x="122" y="56" width="6" height="9"/>
+                    <rect x="24" y="68" width="6" height="9"/><rect x="52" y="68" width="6" height="9"/><rect x="80" y="68" width="6" height="9"/><rect x="108" y="68" width="6" height="9"/>
+                    <rect x="38" y="80" width="6" height="9"/><rect x="66" y="80" width="6" height="9"/><rect x="94" y="80" width="6" height="9"/><rect x="122" y="80" width="6" height="9"/>
+                    <rect x="24" y="92" width="6" height="9"/><rect x="52" y="92" width="6" height="9"/><rect x="80" y="92" width="6" height="9"/><rect x="108" y="92" width="6" height="9"/>
+                    <rect x="38" y="104" width="6" height="9"/><rect x="66" y="104" width="6" height="9"/><rect x="94" y="104" width="6" height="9"/><rect x="122" y="104" width="6" height="9"/>
+                  </g>
+                </svg>
+              </label>
+              <div class="product-card-body">
+                <label for="page-products" class="product-card-title">Weaving</label>
+                <p class="product-card-desc">Electronic warp let-off, cloth take-up &amp; loom efficiency tracking.</p>
+                <div class="card-buttons">
+                  <a class="btn-brochure" download="Tekhsol-Weaving-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20Weaving%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20WEAVING%20(TKS-WVG-400)%3C%2Fh1%3E%3Cp%3EElectronic%20Let-Off%20%26%20Take-Up%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                  <a href="#spec-weaving" class="btn-specs">Specs</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Concise 3-Item Strip on Home -->
+      <section class="section-block">
+        <div class="container">
+          <div class="pillars-3">
+            <div class="pillar-box">
+              <h3>Fast Zero-JS Load</h3>
+              <p>Pure HTML and CSS architecture loads immediately on mobile data and slow mill networks.</p>
+            </div>
+            <div class="pillar-box">
+              <h3>Clean Responsive Layout</h3>
+              <p>Adapts cleanly to mobile phones, tablets, and laptops without crowded layouts.</p>
+            </div>
+            <div class="pillar-box">
+              <h3>Direct Mill Support</h3>
+              <p>Instant brochure downloads, specification sheets, and direct quotation requests.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         PAGE 2: PRODUCTS CATALOG (4 CORE TEXTILE PRODUCTS)
+         ====================================================================== -->
+    <main id="view-products" class="page-view">
+
+      <section class="catalog-header">
+        <div class="container">
+          <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <label for="page-home">Home</label>
+            <span>/</span>
+            <span>Products (4 Types)</span>
+          </nav>
+          <h1>Tekhsol Products &mdash; 4 Core Types</h1>
+          <p>
+            Filter between our four textile machine lines, inspect specifications, or download brochures.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="container">
+
+          <input type="radio" name="product-filter" id="cat-all" class="filter-radio" checked />
+          <input type="radio" name="product-filter" id="cat-1" class="filter-radio" />
+          <input type="radio" name="product-filter" id="cat-2" class="filter-radio" />
+          <input type="radio" name="product-filter" id="cat-3" class="filter-radio" />
+          <input type="radio" name="product-filter" id="cat-4" class="filter-radio" />
+
+          <div class="catalog-wrapper">
+            <div class="filter-bar" role="tablist" aria-label="Filter 4 Products">
+              <label for="cat-all" class="filter-tab">All 4 Products</label>
+              <label for="cat-1" class="filter-tab">01. Spinning</label>
+              <label for="cat-2" class="filter-tab">02. TFO</label>
+              <label for="cat-3" class="filter-tab">03. Warping</label>
+              <label for="cat-4" class="filter-tab">04. Weaving</label>
+            </div>
+
+            <div class="products-grid-4">
+
+              <!-- 1. Spinning -->
+              <article class="product-card" data-cat="1">
+                <div class="product-card-top">
+                  <span class="product-code">TKS-SPN-100</span>
+                  <span class="product-badge">01</span>
+                </div>
+                <div class="product-visual">
+                  <svg width="142" height="116" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="18,92 64,92 64,108 16,108" fill="#B8BCC2" stroke="#5A5F66" stroke-width="1.2"/>
+                    <polygon points="116,92 162,92 164,108 116,108" fill="#B8BCC2" stroke="#5A5F66" stroke-width="1.2"/>
+                    <path d="M56 92V78C56 73 60 71 65 71H70V92H56Z" fill="#D5D8DC" stroke="#4A4E54" stroke-width="1.2"/>
+                    <path d="M124 92V78C124 73 120 71 115 71H110V92H124Z" fill="#D5D8DC" stroke="#4A4E54" stroke-width="1.2"/>
+                    <rect x="82" y="10" width="16" height="8" fill="#D0D3D8" stroke="#5A5F66" stroke-width="1.1"/>
+                    <polygon points="81,18 99,18 111,64 69,64" fill="#E4E6EA" stroke="#5A5F66" stroke-width="1.2"/>
+                    <rect x="69" y="64" width="42" height="66" fill="#ECEEF1" stroke="#5A5F66" stroke-width="1.2"/>
+                    <g stroke="#8E949E" stroke-width="0.9">
+                      <line x1="70" y1="72" x2="110" y2="72"/><line x1="70" y1="80" x2="110" y2="80"/>
+                      <line x1="70" y1="88" x2="110" y2="88"/><line x1="70" y1="96" x2="110" y2="96"/>
+                      <line x1="70" y1="104" x2="110" y2="104"/><line x1="70" y1="112" x2="110" y2="112"/>
+                      <line x1="70" y1="120" x2="110" y2="120"/>
+                    </g>
+                    <path d="M58 6C54 34 55 56 61 71C63 75 68 75 70 72" stroke="#2B2E33" stroke-width="1.3" fill="none"/>
+                  </svg>
+                </div>
+                <div class="product-card-body">
+                  <h2 class="product-card-title">Spinning</h2>
+                  <p class="product-card-desc">Ring frame spindle speed drives, ring-rail cop build &amp; doff control.</p>
+                  <div class="card-buttons">
+                    <a class="btn-brochure" download="Tekhsol-Spinning-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20Spinning%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20SPINNING%20(TKS-SPN-100)%3C%2Fh1%3E%3Cp%3ESpindle%20Speed%3A%20Up%20to%2025%2C000%20RPM%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                    <a href="#spec-spinning" class="btn-specs">Specs</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 2. TFO -->
+              <article class="product-card" data-cat="2">
+                <div class="product-card-top">
+                  <span class="product-code">TKS-TFO-200</span>
+                  <span class="product-badge">02</span>
+                </div>
+                <div class="product-visual">
+                  <svg width="165" height="116" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="24,116 42,126 204,76 192,70" fill="#E2E8F0"/>
+                    <polygon points="42,32 198,58 198,66 42,46" fill="#4B5563"/>
+                    <polygon points="42,74 198,72 198,82 42,96" fill="#6B7280"/>
+                    <polygon points="42,96 198,82 198,88 42,114" fill="#374151"/>
+                    <g fill="#D1D5DB" stroke="#374151" stroke-width="0.9">
+                      <rect x="48" y="48" width="7" height="24" rx="1"/><rect x="60" y="50" width="7" height="23" rx="1"/>
+                      <rect x="72" y="51" width="6.5" height="22" rx="1"/><rect x="83" y="53" width="6.5" height="21" rx="1"/>
+                      <rect x="94" y="54" width="6" height="20" rx="1"/><rect x="105" y="55" width="6" height="19" rx="1"/>
+                      <rect x="115" y="57" width="5.5" height="18" rx="1"/><rect x="125" y="58" width="5.5" height="17" rx="1"/>
+                      <rect x="135" y="59" width="5" height="16" rx="1"/><rect x="144" y="60" width="5" height="15" rx="1"/>
+                      <rect x="153" y="61" width="4.5" height="14" rx="1"/><rect x="162" y="62" width="4.5" height="13" rx="1"/>
+                      <rect x="170" y="63" width="4" height="12" rx="1"/><rect x="178" y="64" width="4" height="11" rx="1"/>
+                    </g>
+                    <line x1="78" y1="38" x2="78" y2="104" stroke="#1F2937" stroke-width="2"/>
+                    <line x1="122" y1="45" x2="122" y2="96" stroke="#1F2937" stroke-width="1.8"/>
+                    <polygon points="18,28 36,22 36,122 18,112" fill="#F3F4F6" stroke="#374151" stroke-width="1.3"/>
+                    <polygon points="36,22 48,26 48,118 36,122" fill="#4B5563" stroke="#1F2937" stroke-width="1.2"/>
+                    <rect x="22" y="38" width="9" height="12" rx="1" fill="#1F2937"/>
+                    <circle cx="26.5" cy="56" r="1.8" fill="#D32F2F"/>
+                  </svg>
+                </div>
+                <div class="product-card-body">
+                  <h2 class="product-card-title">TFO</h2>
+                  <p class="product-card-desc">Two-For-One twister twist control, anti-patterning &amp; power-fail sync.</p>
+                  <div class="card-buttons">
+                    <a class="btn-brochure" download="Tekhsol-TFO-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20TFO%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20TFO%20TWISTER%20(TKS-TFO-200)%3C%2Fh1%3E%3Cp%3ETwist%20Range%3A%2080-3500%20TPM%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                    <a href="#spec-tfo" class="btn-specs">Specs</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 3. Warping -->
+              <article class="product-card" data-cat="3">
+                <div class="product-card-top">
+                  <span class="product-code">TKS-WRP-300</span>
+                  <span class="product-badge">03</span>
+                </div>
+                <div class="product-visual">
+                  <svg width="165" height="116" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="16" y="34" width="66" height="72" fill="#D1D5DB" stroke="#374151" stroke-width="1.3"/>
+                    <g fill="#4B5563">
+                      <circle cx="25" cy="44" r="3"/><circle cx="36" cy="44" r="3"/><circle cx="47" cy="44" r="3"/><circle cx="58" cy="44" r="3"/><circle cx="69" cy="44" r="3"/>
+                      <circle cx="25" cy="56" r="3"/><circle cx="36" cy="56" r="3"/><circle cx="47" cy="56" r="3"/><circle cx="58" cy="56" r="3"/><circle cx="69" cy="56" r="3"/>
+                      <circle cx="25" cy="68" r="3"/><circle cx="36" cy="68" r="3"/><circle cx="47" cy="68" r="3"/><circle cx="58" cy="68" r="3"/><circle cx="69" cy="68" r="3"/>
+                      <circle cx="25" cy="80" r="3"/><circle cx="36" cy="80" r="3"/><circle cx="47" cy="80" r="3"/><circle cx="58" cy="80" r="3"/><circle cx="69" cy="80" r="3"/>
+                      <circle cx="25" cy="92" r="3"/><circle cx="36" cy="92" r="3"/><circle cx="47" cy="92" r="3"/><circle cx="58" cy="92" r="3"/><circle cx="69" cy="92" r="3"/>
+                    </g>
+                    <rect x="96" y="54" width="8" height="52" fill="#6B7280" stroke="#1F2937" stroke-width="1.2"/>
+                    <line x1="82" y1="46" x2="96" y2="62" stroke="#6B7280" stroke-width="0.9"/>
+                    <line x1="82" y1="70" x2="96" y2="70" stroke="#6B7280" stroke-width="0.9"/>
+                    <line x1="82" y1="94" x2="96" y2="78" stroke="#6B7280" stroke-width="0.9"/>
+                    <line x1="104" y1="68" x2="128" y2="74" stroke="#374151" stroke-width="1.3"/>
+                    <path d="M128 74A18 18 0 0 1 164 74Z" fill="#6B7280" stroke="#1F2937" stroke-width="1.3"/>
+                    <rect x="118" y="74" width="84" height="32" fill="#9CA3AF" stroke="#1F2937" stroke-width="1.3"/>
+                    <rect x="168" y="60" width="30" height="46" fill="#4B5563" stroke="#1F2937" stroke-width="1.3"/>
+                    <polyline points="50,34 50,22 152,22 152,32" stroke="#374151" stroke-width="1.6" fill="none"/>
+                    <rect x="143" y="32" width="18" height="13" rx="1.5" fill="#1F2937"/>
+                    <rect x="146" y="34" width="12" height="8" fill="#E5E7EB"/>
+                  </svg>
+                </div>
+                <div class="product-card-body">
+                  <h2 class="product-card-title">Warping</h2>
+                  <p class="product-card-desc">Constant linear speed, creel break stop-motion &amp; beam control.</p>
+                  <div class="card-buttons">
+                    <a class="btn-brochure" download="Tekhsol-Warping-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20Warping%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20WARPING%20(TKS-WRP-300)%3C%2Fh1%3E%3Cp%3ESpeed%3A%20Up%20to%201000%20m%2Fmin%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                    <a href="#spec-warping" class="btn-specs">Specs</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 4. Weaving -->
+              <article class="product-card" data-cat="4">
+                <div class="product-card-top">
+                  <span class="product-code">TKS-WVG-400</span>
+                  <span class="product-badge">04</span>
+                </div>
+                <div class="product-visual">
+                  <svg width="132" height="116" viewBox="0 0 160 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g fill="#22252A">
+                      <rect x="24" y="14" width="6" height="112" rx="1"/><rect x="38" y="14" width="6" height="112" rx="1"/>
+                      <rect x="52" y="14" width="6" height="112" rx="1"/><rect x="66" y="14" width="6" height="112" rx="1"/>
+                      <rect x="80" y="14" width="6" height="112" rx="1"/><rect x="94" y="14" width="6" height="112" rx="1"/>
+                      <rect x="108" y="14" width="6" height="112" rx="1"/><rect x="122" y="14" width="6" height="112" rx="1"/>
+                    </g>
+                    <path d="M18 24H132C138 24 138 36 132 36H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M18 48H132C138 48 138 60 132 60H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M18 72H132C138 72 138 84 132 84H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M18 96H132C138 96 138 108 132 108H18" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                    <line x1="18" y1="118" x2="134" y2="118" stroke="#5A5F66" stroke-width="5.5" stroke-linecap="round"/>
+                    <g fill="#22252A">
+                      <rect x="24" y="20" width="6" height="9"/><rect x="52" y="20" width="6" height="9"/><rect x="80" y="20" width="6" height="9"/><rect x="108" y="20" width="6" height="9"/>
+                      <rect x="38" y="32" width="6" height="9"/><rect x="66" y="32" width="6" height="9"/><rect x="94" y="32" width="6" height="9"/><rect x="122" y="32" width="6" height="9"/>
+                      <rect x="24" y="44" width="6" height="9"/><rect x="52" y="44" width="6" height="9"/><rect x="80" y="44" width="6" height="9"/><rect x="108" y="44" width="6" height="9"/>
+                      <rect x="38" y="56" width="6" height="9"/><rect x="66" y="56" width="6" height="9"/><rect x="94" y="56" width="6" height="9"/><rect x="122" y="56" width="6" height="9"/>
+                      <rect x="24" y="68" width="6" height="9"/><rect x="52" y="68" width="6" height="9"/><rect x="80" y="68" width="6" height="9"/><rect x="108" y="68" width="6" height="9"/>
+                      <rect x="38" y="80" width="6" height="9"/><rect x="66" y="80" width="6" height="9"/><rect x="94" y="80" width="6" height="9"/><rect x="122" y="80" width="6" height="9"/>
+                      <rect x="24" y="92" width="6" height="9"/><rect x="52" y="92" width="6" height="9"/><rect x="80" y="92" width="6" height="9"/><rect x="108" y="92" width="6" height="9"/>
+                      <rect x="38" y="104" width="6" height="9"/><rect x="66" y="104" width="6" height="9"/><rect x="94" y="104" width="6" height="9"/><rect x="122" y="104" width="6" height="9"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="product-card-body">
+                  <h2 class="product-card-title">Weaving</h2>
+                  <p class="product-card-desc">Electronic warp let-off, cloth take-up &amp; loom efficiency tracking.</p>
+                  <div class="card-buttons">
+                    <a class="btn-brochure" download="Tekhsol-Weaving-Brochure.html" href="data:text/html;charset=utf-8,%3C!DOCTYPE%20html%3E%3Chtml%3E%3Chead%3E%3Cmeta%20charset%3D%22utf-8%22%3E%3Ctitle%3ATekhsol%20-%20Weaving%20Brochure%3C%2Ftitle%3E%3C%2Fhead%3E%3Cbody%3E%3Ch1%3ATEKHSOL%20-%20WEAVING%20(TKS-WVG-400)%3C%2Fh1%3E%3Cp%3EElectronic%20Let-Off%20%26%20Take-Up%20%7C%20Contact%3A%20info%40tekhsol.com%3C%2Fp%3E%3C%2Fbody%3E%3C%2Fhtml%3E">Download Brochure</a>
+                    <a href="#spec-weaving" class="btn-specs">Specs</a>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <label for="page-home" class="btn btn-outline">&larr; Back to Home</label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================
+         3. CLEAN INQUIRY SECTION
+         ====================================================================== -->
+    <section id="inquiry-section" class="section-block section-surface">
+      <div class="container">
+        <div class="section-heading-wrap">
+          <span class="section-kicker">Quick Contact</span>
+          <h2 class="section-title">Request a Quotation</h2>
+          <p class="section-lead">
+            Reach out for Spinning, TFO, Warping, or Weaving automation requirements.
+          </p>
+        </div>
+
+        <div class="inquiry-layout">
+          <div class="contact-details-box">
+            <div class="contact-row">
+              <small>Company</small>
+              <strong>Tekhsol Automation &amp; Controls</strong>
+            </div>
+            <div class="contact-row">
+              <small>Email</small>
+              <a href="mailto:info@tekhsol.com">info@tekhsol.com</a>
+            </div>
+            <div class="contact-row">
+              <small>Phone</small>
+              <a href="tel:+914272448910">+91 (427) 244-8910</a>
+            </div>
+            <div class="contact-row">
+              <small>Products (4 Types)</small>
+              <strong>Spinning &bull; TFO &bull; Warping &bull; Weaving</strong>
+            </div>
+          </div>
+
+          <div>
+            <div id="quote-submitted" class="inquiry-confirmed" role="status">
+              <strong>Inquiry Ready!</strong> You can also email <a href="mailto:info@tekhsol.com" style="text-decoration: underline; font-weight: 700;">info@tekhsol.com</a> directly.
+            </div>
+
+            <form class="inquiry-form" action="#quote-submitted" method="get">
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="inq-name">Name *</label>
+                  <input type="text" id="inq-name" name="Name" placeholder="Your name" required />
+                </div>
+                <div class="form-field">
+                  <label for="inq-email">Email *</label>
+                  <input type="email" id="inq-email" name="Email" placeholder="name@company.com" required />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="inq-category">Product Type</label>
+                <select id="inq-category" name="ProductCategory">
+                  <option value="Spinning">01. Spinning</option>
+                  <option value="TFO">02. TFO</option>
+                  <option value="Warping">03. Warping</option>
+                  <option value="Weaving">04. Weaving</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="inq-notes">Details</label>
+                <textarea id="inq-notes" name="Specifications" rows="2" placeholder="Machine details or quantity..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-crimson" style="width: 100%;">Send Inquiry</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PURE-CSS SPEC MODALS (:target) FOR THE 4 PRODUCTS
+         ====================================================================== -->
+    <div id="spec-spinning" class="spec-modal">
+      <div class="spec-modal-box">
+        <div class="spec-modal-head">
+          <h3>01. Spinning &mdash; Specifications</h3>
+          <a href="#top" class="modal-close-btn">Close &times;</a>
+        </div>
+        <div class="spec-modal-body">
+          <table class="spec-table">
+            <tr><th>Spindle Speed</th><td>Up to 25,000 RPM closed-loop VFD</td></tr>
+            <tr><th>Ring Rail</th><td>Servo chase &amp; cop taper control</td></tr>
+            <tr><th>Enclosure</th><td>IP55 lint-tight panel</td></tr>
+          </table>
+          <a href="#inquiry-section" class="btn btn-crimson">Request Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="spec-tfo" class="spec-modal">
+      <div class="spec-modal-box">
+        <div class="spec-modal-head">
+          <h3>02. TFO &mdash; Specifications</h3>
+          <a href="#top" class="modal-close-btn">Close &times;</a>
+        </div>
+        <div class="spec-modal-body">
+          <table class="spec-table">
+            <tr><th>Twist Range</th><td>80 to 3,500 TPM via HMI</td></tr>
+            <tr><th>Traverse</th><td>Anti-patterning ribbon breaker</td></tr>
+            <tr><th>Power Sync</th><td>Kinetic buffering on outage</td></tr>
+          </table>
+          <a href="#inquiry-section" class="btn btn-crimson">Request Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="spec-warping" class="spec-modal">
+      <div class="spec-modal-box">
+        <div class="spec-modal-head">
+          <h3>03. Warping &mdash; Specifications</h3>
+          <a href="#top" class="modal-close-btn">Close &times;</a>
+        </div>
+        <div class="spec-modal-body">
+          <table class="spec-table">
+            <tr><th>Linear Speed</th><td>Up to 1,000 m/min constant tension</td></tr>
+            <tr><th>Stop Motion</th><td>Creel broken-end fault detection</td></tr>
+            <tr><th>Braking</th><td>Fast synchronized beam stop</td></tr>
+          </table>
+          <a href="#inquiry-section" class="btn btn-crimson">Request Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="spec-weaving" class="spec-modal">
+      <div class="spec-modal-box">
+        <div class="spec-modal-head">
+          <h3>04. Weaving &mdash; Specifications</h3>
+          <a href="#top" class="modal-close-btn">Close &times;</a>
+        </div>
+        <div class="spec-modal-body">
+          <table class="spec-table">
+            <tr><th>Pick Density</th><td>5 to 150 picks/cm programmable</td></tr>
+            <tr><th>Warp Tension</th><td>Closed-loop load-cell let-off</td></tr>
+            <tr><th>Monitoring</th><td>Loom efficiency &amp; stop tracking</td></tr>
+          </table>
+          <a href="#inquiry-section" class="btn btn-crimson">Request Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         5. CLEAN 3-COLUMN FOOTER
+         ====================================================================== -->
+    <footer class="corporate-footer">
+      <div class="container">
+        <div class="footer-3col">
+          <div>
+            <label for="page-home" class="brand-logo" style="margin-bottom: 0.75rem;" aria-label="Tekhsol Home">
+              <svg width="192" height="44" viewBox="0 0 220 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="6" width="36" height="36" rx="4" fill="#183A5A" stroke="#335C81" stroke-width="1"/>
+                <path d="M10 14H30V19H22.5V34H17.5V19H10V14Z" fill="#FFFFFF"/>
+                <polygon points="28,6 38,6 38,16" fill="#D32F2F"/>
+                <rect x="26" y="27" width="6" height="6" fill="#D32F2F"/>
+                <text x="48" y="29" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="1.4">TEKH<tspan fill="#EF5350">SOL</tspan></text>
+                <text x="49" y="40" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="8.2" font-weight="700" letter-spacing="1.65">AUTOMATION &amp; CONTROLS</text>
+              </svg>
+            </label>
+            <p style="max-width: 34ch; color: #cbd5e1; font-size: var(--fs-xs);">
+              Fast, pure HTML &amp; CSS textile automation site for Spinning, TFO, Warping, and Weaving.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Pages &amp; 4 Products</h3>
+            <ul class="footer-nav-list">
+              <li><label for="page-home">Home</label></li>
+              <li><label for="page-products">Products (4 Types)</label></li>
+              <li><a href="#spec-spinning">01. Spinning</a></li>
+              <li><a href="#spec-tfo">02. TFO</a></li>
+              <li><a href="#spec-warping">03. Warping</a></li>
+              <li><a href="#spec-weaving">04. Weaving</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Contact</h3>
+            <ul class="footer-nav-list">
+              <li><a href="mailto:info@tekhsol.com">info@tekhsol.com</a></li>
+              <li><a href="tel:+914272448910">+91 (427) 244-8910</a></li>
+              <li><a href="#inquiry-section">Request Quotation</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <span>&copy; 2026 Tekhsol. All rights reserved.</span>
+          <span>Pure HTML5 &amp; CSS3</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>
